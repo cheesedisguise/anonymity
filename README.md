@@ -17,7 +17,7 @@ doesn't show up in their tab-complete.
 - Sirius is hidden from the tab list, left out of the server-list player count and
   hover sample, and never announces advancements.
 - Your own inventory, armour, offhand and XP are saved (in memory and to
-  `plugins/Anonymity/stash/<uuid>.yml`), and you're given a fresh, fully stocked kit
+  `plugins/Sirius/stash/<uuid>.yml`), and you're given a fresh, fully stocked kit
   with full health and hunger. Every time you become Sirius, it's a full restock.
 - Infinite hidden Strength II and Speed II, plus the enchantment aura and the
   transform cutscene (all toggleable in `config.yml`).
@@ -74,7 +74,7 @@ Requires JDK 21 and Maven.
 mvn package
 ```
 
-The jar is written to `target/Anonymity-2.0.0.jar`. Built and tested against
+The jar is written to `target/sirius1.0.jar`. Built and tested against
 Paper **1.21.11**; it needs Paper (not Spigot) for the profile, tab-list and
 server-list APIs.
 

@@ -3,7 +3,7 @@ version: "${project.version}"
 main: dev.anonymity.AnonymityPlugin
 api-version: '1.21'
 description: "Become Sirius: a disguise with its own name, skin and restocking elytra-mace kit."
-author: Anonymity
+author: cheesedisguise
 commands:
   sirius:
     description: Toggle the Sirius disguise.
