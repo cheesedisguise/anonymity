@@ -1,37 +1,70 @@
-# Anonymity
+# Sirius
 
-A Paper/Spigot plugin built around the **Fragment Of Anonymity** — a red-named
-amethyst shard. Right-click it to toggle "anonymous mode" on yourself. Operators
-get one with `/fragment`. The Fragment never drops on death (it vanishes, like
-Curse of Vanishing but without the visible enchant).
+A Paper plugin that lets `cheesedisguise` become **Sirius**: a completely
+separate-looking player with their own name, skin and god-tier elytra-mace kit.
 
-For a genuinely **red** Fragment texture, apply the optional resource pack in
-[`resourcepack/`](resourcepack/) (Minecraft can't recolor item textures from the
-server alone). It recolors only the Fragment; without the pack the item still
-works, it just looks like a normal amethyst shard with a red name. See
-[`resourcepack/README.md`](resourcepack/README.md) for setup.
+## `/sirius`
 
-Anonymous mode does the following:
+Only the players listed in `sirius.allowed-players` (default: `cheesedisguise`)
+can use it. Everyone else gets "Unknown or incomplete command", and the command
+doesn't show up in their tab-complete.
 
-- **Scrambled name** — your name renders as ever-changing *unintelligible letters*
-  (the Minecraft magic/obfuscated formatting code) in chat, the tab list and death
-  messages. Your over-head nametag is hidden so your real username never leaks.
-- **Hidden skin** — your skin is swapped to
-  [_lotu's skin](https://namemc.com/skin/35e202697eb4000e) so nobody recognises you.
-- **Enchantment aura** — enchantment-table particles continuously pour off your body.
-- **Transform cutscene** — toggling spins red cloud particles around you like a
-  tornado that converges and then explodes as the change lands (and plays in
-  reverse when you turn it off), with layered wind-up/explosion sounds.
-- **Combat buffs** — infinite **Strength II** and **Speed II**, with the potion
-  particles hidden.
-- **Disguise armour** — your armour is replaced with a trimmed netherite set
-  (Vex/Raiser/Tide trims, Redstone material, Protection/Unbreaking/Mending, and
-  Feather Falling on the boots) and your own armour is restored when you leave
-  anonymous mode.
-- **Anonymous kills** — when you kill someone, the death message shows your
-  scrambled name instead of your username.
+**Becoming Sirius**
 
-Right-click the Fragment again to turn everything back off.
+- Everyone else sees the vanilla `cheesedisguise left the game` line.
+- Your nametag, chat name and death messages become **Sirius**, and you get the
+  Sirius skin. Sirius never gets a join message.
+- Sirius is hidden from the tab list, left out of the server-list player count and
+  hover sample, and never announces advancements.
+- Your own inventory, armour, offhand and XP are saved (in memory and to
+  `plugins/Anonymity/stash/<uuid>.yml`), and you're given a fresh, fully stocked kit
+  with full health and hunger. Every time you become Sirius, it's a full restock.
+- Infinite hidden Strength II and Speed II, plus the enchantment aura and the
+  transform cutscene (all toggleable in `config.yml`).
+
+**Turning back**
+
+- The Sirius kit is wiped and your own items come back exactly as they were.
+- Everyone else sees `cheesedisguise joined the game`.
+
+**Edge cases**
+
+- Dying as Sirius drops nothing (no free god gear for the killer) and you respawn
+  as Sirius with a fresh kit.
+- Logging out as Sirius gives your own items back before the server saves, with no
+  quit message. You come back as yourself.
+- If the server crashes while you're Sirius, your saved inventory is put back the
+  next time you join.
+
+## The kit
+
+Armour (netherite, every piece named with a gradient from the skin's colours):
+
+| Piece | Enchantments |
+| --- | --- |
+| Helmet of Sirius | Protection V, Unbreaking III, Mending, Respiration III, Aqua Affinity |
+| Chestplate of Sirius (gold Eye trim) | Protection V, Unbreaking III, Mending |
+| Leggings of Sirius | Protection V, Unbreaking III, Mending, Swift Sneak III |
+| Boots of Sirius | Protection V, Feather Falling IV, Depth Strider III, Soul Speed III, Unbreaking III, Mending |
+| Wings Of Sirius (elytra) | Unbreaking III, Mending |
+
+Hotbar: Blade of Sirius (netherite sword: Sharpness V, Fire Aspect II, Sweeping
+Edge III, Looting III, Unbreaking III, Mending), Mace of Sirius (Density V, Wind
+Burst III, Fire Aspect II, Unbreaking III, Mending), Breach of Sirius (Breach IV,
+Wind Burst III, Fire Aspect II, Unbreaking III, Mending), 64 wind charges, 64
+rockets (flight 3), 16 ender pearls, 64 golden apples, a totem, and the elytra.
+Offhand: totem.
+
+Inventory: Axe of Sirius (Sharpness V, Efficiency V, Unbreaking III, Mending, for
+breaking shields), Shield of Sirius, 128 more rockets, 64 more wind charges, 32 more
+pearls, 16 enchanted golden apples, 64 golden carrots, 7 spare totems, 64 cobwebs,
+a water bucket, and pots: 2× Strength II, 2× Swiftness II, 2× Instant Health II,
+Turtle Master II, Regeneration II (all splash) and a drinkable 8-minute Fire
+Resistance.
+
+You spawn wearing the chestplate with the elytra in your hotbar: right-click the
+elytra to swap it on for a dive, then right-click the chestplate on the way down
+before you smash.
 
 ## Building
 
@@ -41,55 +74,12 @@ Requires JDK 21 and Maven.
 mvn package
 ```
 
-The plugin jar is written to `target/Anonymity-1.0.0.jar`. Drop it into your
-server's `plugins/` folder and restart.
+The jar is written to `target/Anonymity-2.0.0.jar`. Built and tested against
+Paper **1.21.11**; it needs Paper (not Spigot) for the profile, tab-list and
+server-list APIs.
 
-Built against the Paper API for Minecraft **1.21.4**. The enchantment particle is
-resolved at runtime (`ENCHANT` on 1.20.5+, `ENCHANTMENT_TABLE` on older builds),
-so it tolerates a range of versions, but 1.21.x is what it's tested against.
+## Changing the skin
 
-## Configuration
-
-`config.yml` (generated on first run) lets you change the skin, the scrambled-name
-length, the particle aura and whether death messages are rewritten:
-
-```yaml
-skin:
-  value: "..."      # Mojang-signed texture value
-  signature: "..."  # matching signature
-name:
-  min-length: 7
-  max-length: 9
-particles:
-  enabled: true
-  interval-ticks: 4
-  count: 10
-  radius: 0.6
-death-messages: true
-```
-
-The default `skin.value`/`skin.signature` is a Mojang-signed texture for
-`namemc.com/skin/35e202697eb4000e`, so other players actually render it. To use a
+`sirius.skin.value` / `sirius.skin.signature` hold a Mojang-signed texture. To use a
 different skin, generate a new signed pair (e.g. via <https://mineskin.org>) and
 paste it in.
-
-## How the skin swap works
-
-The plugin mutates the `textures` property on the live `GameProfile` backing your
-player entity and then re-sends you to every other online player (via Bukkit's
-`hidePlayer`/`showPlayer`), so their clients re-read the new texture. This avoids
-version-specific NMS packet classes — the only reflection is locating the
-`GameProfile`.
-
-## Known limitations
-
-These are Bukkit-API constraints, not bugs:
-
-- **You won't see your own new skin** until you reconnect — that's a vanilla client
-  limitation. Everyone *else* sees it immediately.
-- **The over-head nameplate is hidden** while anonymous, not replaced. Bukkit can't
-  replace the entity name tag without a packet library, so rather than leak your real
-  username the nametag is hidden entirely (scoreboard team with
-  `NAME_TAG_VISIBILITY = NEVER`). Chat, the tab list and death messages still show the
-  animated scrambled name. For a fully-replaced (still-visible) nameplate, add
-  ProtocolLib and send a custom player-info packet.

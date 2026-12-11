@@ -6,11 +6,11 @@
 
     <groupId>dev.anonymity</groupId>
     <artifactId>anonymity</artifactId>
-    <version>1.10.1</version>
+    <version>2.0.0</version>
     <packaging>jar</packaging>
 
     <name>Anonymity</name>
-    <description>/anonymous: scrambled name, hidden skin, enchantment aura and obfuscated kill messages.</description>
+    <description>/sirius: a disguise with its own name, skin and restocking elytra-mace kit.</description>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>

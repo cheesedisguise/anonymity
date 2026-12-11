@@ -24,16 +24,16 @@ final class CutsceneRunner {
     private static final int SETTLE_TICKS = 8;
 
     private final Plugin plugin;
-    private final AnonymityManager manager;
+    private final SiriusManager manager;
 
-    CutsceneRunner(Plugin plugin, AnonymityManager manager) {
+    CutsceneRunner(Plugin plugin, SiriusManager manager) {
         this.plugin = plugin;
         this.manager = manager;
     }
 
     /**
-     * @param incoming    true = converge-then-explode (going anonymous);
-     *                    false = explode-then-expand (going visible)
+     * @param incoming    true = converge-then-explode (becoming Sirius);
+     *                    false = explode-then-expand (turning back)
      * @param applyChange the transform/restore, run on the explosion frame
      * @param onComplete  run when the animation finishes (or is cut short)
      */

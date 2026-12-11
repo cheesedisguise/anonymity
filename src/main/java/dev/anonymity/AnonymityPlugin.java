@@ -1,43 +1,44 @@
 package dev.anonymity;
 
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
-/**
- * Entry point. Wires together the {@link AnonymityManager}, the {@code /anonymous}
- * command, the particle aura task and the death-message / cleanup listeners.
- */
+/** Entry point: wires up the {@code /sirius} command, the listener and the aura task. */
 public final class AnonymityPlugin extends JavaPlugin {
 
-    private AnonymityManager manager;
+    private SiriusManager manager;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
 
-        this.manager = new AnonymityManager(this);
+        this.manager = new SiriusManager(this);
+        SiriusListener listener = new SiriusListener(this, manager);
 
-        FragmentItem fragment = new FragmentItem(this);
-        getCommand("fragment").setExecutor(new FragmentCommand(fragment));
+        getCommand("sirius").setExecutor(new SiriusCommand(manager));
+        getServer().getPluginManager().registerEvents(listener, this);
 
-        getServer().getPluginManager().registerEvents(new AnonymityListener(manager), this);
-        getServer().getPluginManager().registerEvents(new FragmentListener(manager, fragment), this);
+        // Covers /reload: players already online still get their permission
+        // and any stash left over from a crash.
+        for (Player player : getServer().getOnlinePlayers()) {
+            manager.handleJoin(player);
+            listener.grantIfAllowed(player);
+        }
 
         manager.startTickTask();
-
-        getLogger().info("Anonymity enabled.");
+        getLogger().info("Sirius enabled.");
     }
 
     @Override
     public void onDisable() {
         if (manager != null) {
-            // Restore everyone so the server doesn't leak scrambled names / skins
-            // if the plugin is reloaded.
+            // Turn everyone back so nobody is left disguised without their items.
             manager.restoreAll();
         }
-        getLogger().info("Anonymity disabled.");
+        getLogger().info("Sirius disabled.");
     }
 
-    public AnonymityManager getManager() {
+    public SiriusManager getManager() {
         return manager;
     }
 }

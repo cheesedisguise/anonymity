@@ -1,24 +1,19 @@
-# Anonymity configuration.
+# Sirius configuration.
 
-# The skin applied while a player is anonymous.
-# These are a Mojang-signed texture (value + signature) so other players
-# actually render the skin. This is _lotu's skin (slim model), which is the
-# same texture as https://namemc.com/skin/35e202697eb4000e.
-# To use a different skin, paste a new signed "value" and "signature" here
-# (e.g. another player's, or one generated via https://mineskin.org).
-skin:
-  value: "ewogICJ0aW1lc3RhbXAiIDogMTc4MjYxNjMwODMyNCwKICAicHJvZmlsZUlkIiA6ICJmZTJiNzdlMWNkNDc0N2NjOTJmY2JmNWY1OGJhOTJiMyIsCiAgInByb2ZpbGVOYW1lIiA6ICJfbG90dSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8xN2Q0MDMyM2MwNTM0ZWY4NTc0MmY2YWQ3MTJkNTdkZmQ3ODI5Y2FlYzhkMGI5NmFjNTBlYTkzY2JkZGE0ZTkzIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0="
-  signature: "q9XzKZoGAdr+7lnZfcEbCTJzYvlFuyXjdu6JwuHg4GSSPxtLdkx/0CukpryOHisiJUPZrWXuKMnck6v0T3nQM2J5lGGG4+baL59BNNKV4MoV5Yfc5TKPKe2h7ng9Y/Cvr8S/0g5hpUaHL2fOneYHnx1Ky/EF9fSTOy6a5ddMZqo+ek85rFGOik9cNv9ljz++Ugs7cY3WePJiGTF8Rz55ka+4d/jyeuiEL5De4MJuFIyVY6muHf9FGBsISAnPc9BNsYL9vQRoT406kLaWjKe4iX7kgjvedeIE+XscW09Hl4gUL3YKSWA5H4R3ftoL/PQoR/jx56eZteWC8ieWTi5A/Ts2f5LXoXeOcMyUArTpcqcO2vaVtdNQ83GQaDWkZIxu88L0zCkQyJzg/8MvaFyejDQGS1c0Hl/w44sE3E+H/fuWGaXZEw1KhQXTHVJMJvKO1oMjxvxypw4qbLJaOcAJ7lQ2SbDVAav1or1oiwEtQPjRQXrhsw5Lfp5OP5FYbYR4i/kqIlC4en1vM/oLntb+bi2vrJPTDxFxUYKJR1FkptCeiwVaww2gFJySrW8p/MzC9uXMUlZflwp0ZDiihM6+/QH3vUDoxUOa5nXPb76g1gIVu4kL7wMST1WCMJ5aENdk/B8uWpXaeVQ41jjVhp/9a0AJJKcYcXI6sMLlyBYt4wA="
+sirius:
+  # Only these players (by their real username) can use /sirius.
+  allowed-players:
+    - cheesedisguise
+  # The name shown above your head, in chat and in death messages while disguised.
+  name: "Sirius"
+  # Mojang-signed texture for the Sirius skin (slim model). Generated from the
+  # skin image via mineskin.org; texture hash
+  # e756f5aa009cc7a45c327f1fd9f6ba059d86c9aab1af88851f5e2d3fa256ff2e.
+  skin:
+    value: "ewogICJ0aW1lc3RhbXAiIDogMTcxNDcyODM4MTQwNiwKICAicHJvZmlsZUlkIiA6ICJiMmM5ZTUyZjNhODU0YzQ4YmJjMmMwM2JjM2U0NzdiMiIsCiAgInByb2ZpbGVOYW1lIiA6ICJJU05FRVpFREFUWU9VIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2U3NTZmNWFhMDA5Y2M3YTQ1YzMyN2YxZmQ5ZjZiYTA1OWQ4NmM5YWFiMWFmODg4NTFmNWUyZDNmYTI1NmZmMmUiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ=="
+    signature: "BXDyzBUyUlZMmp38pFlN+2ltL7UaT4RKQwpT81Z0MRkBrElOiwM14h5h53S171YO4+rOokHq1V3JZ1XG/Tvgt/VjN1wkbwCzsSZcVTcFXbceUeLZ/T9J12kYx9YgzLCOv3ZOs9FjKCDBEqxiwmjyE0tpoxKven3DZE2dw3dWg94HJc+Hmfo5NJFoughyGRUhfff4/n6uHezvD8U1hiO3eN8emFKaHVxAXVN5iA0vhwipLo/nN1V5dOjiZJYPCDamJ0VsQST3WObMJA8U8n2D/8tcNWGCdHXI3ovMWi/Cy5PW6WGmaW1iKU1BsvD4S54s05cqUxJNKYI+28xoaZEmjmtLMTQbNxj/kxqvBps8vrHEdlcouHCY19LCCXnpqz6XaL2Q+KoNImkW0lBeCRGvr7AGl1xnc+vRNaJk2knCd55jTwoNdMwwlVktLeDQOCkubdJayN/BrDM3/Rc5WwfJGOHM7IXvoa3KTP8LXnjpJB+AsjMv4q4CoaXCQ7IMIQJNxcjeJX/szInI0Lj2SxLGtxqf/+kSE96TUiukh+kW+joelgByXhkI7w/xK7IR2Wd3hlPBEFAbJg16PF+wSL1umS/TOs+soeQF1iT3G7NQZ/IpT8BRBQXRgb50PEfBHj9iPvvXtq3jCo7jXPIfncgrdW95bCD/sBLurJwot1Sdjs8="
 
-# The scrambled ("unintelligible letters") name. It is rendered with the
-# Minecraft magic/obfuscated formatting code so the characters constantly cycle.
-name:
-  # A fresh random token of this length is generated each time a player goes
-  # anonymous, so two anonymous players never look identical.
-  min-length: 7
-  max-length: 9
-
-# The enchantment-table particle aura that surrounds an anonymous player.
+# The enchantment-table particle aura around Sirius.
 particles:
   enabled: true
   # How often to emit a burst, in server ticks (20 ticks = 1 second).
@@ -27,30 +22,21 @@ particles:
   count: 10
   # Horizontal/vertical spread of the aura around the body.
   radius: 0.6
-  # Red dust colour/size used by the tether trail and the transform cutscene.
+  # Dust colour/size for the transform cutscene (default: the skin's gold).
   color:
-    red: 200
-    green: 0
-    blue: 0
+    red: 245
+    green: 182
+    blue: 122
   size: 1.5
 
-# The tornado transform cutscene played when toggling anonymous mode on/off.
+# The tornado transform cutscene played when toggling /sirius.
 cutscene:
   enabled: true
   # Wind-up length in ticks (20 = 1 second). The transform lands at the end.
   windup-ticks: 24
 
-# Infinite combat buffs while anonymous. Potion particles are hidden.
+# Infinite combat buffs while Sirius. Potion particles are hidden.
 effects:
   enabled: true
   strength-amplifier: 1   # 0 = Strength I, 1 = Strength II
   speed-amplifier: 1      # 0 = Speed I, 1 = Speed II
-
-# Replace the player's armour with a trimmed netherite set while anonymous,
-# restoring their own armour when they leave anonymous mode.
-armor:
-  enabled: true
-
-# Rewrite death messages so an anonymous killer (or victim) shows the
-# scrambled name instead of their real username.
-death-messages: true
