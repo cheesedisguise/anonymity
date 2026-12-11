@@ -68,14 +68,14 @@ before you smash.
 
 ## Building
 
-Requires JDK 21 and Maven.
+Requires JDK 25 and Maven.
 
 ```bash
 mvn package
 ```
 
 The jar is written to `target/sirius1.0.jar`. Built and tested against
-Paper **1.21.11**; it needs Paper (not Spigot) for the profile, tab-list and
+Paper **26.3** (Java 25); it needs Paper (not Spigot) for the profile, tab-list and
 server-list APIs.
 
 ## Changing the skin
